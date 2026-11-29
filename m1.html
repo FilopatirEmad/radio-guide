@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milestone 1 · Team 10 Medium-Wave Radio Guide</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="dial"><div class="dial-top"><a class="brand" href="index.html">Team 10 <span>Medium-Wave Radio Guide</span></a><button class="theme" type="button" aria-label="Switch between light and dark">Light / dark</button></div>
+<nav class="scale" aria-label="Milestones"><div class="track"><div class="nums" aria-hidden="true"><i class="m" style="left:3.85%">500</i><i class="" style="left:11.54%">600</i><i class="m" style="left:19.23%">700</i><i class="" style="left:26.92%">800</i><i class="m" style="left:34.62%">900</i><i class="" style="left:42.31%">1000</i><i class="m" style="left:50.00%">1100</i><i class="" style="left:57.69%">1200</i><i class="m" style="left:65.38%">1300</i><i class="" style="left:73.08%">1400</i><i class="m" style="left:80.77%">1500</i><i class="" style="left:88.46%">1600</i><i class="m" style="left:96.15%">1700</i></div><div class="ticks" aria-hidden="true"><i style="left:0.00%"></i><i class="M" style="left:3.85%"></i><i style="left:7.69%"></i><i class="M" style="left:11.54%"></i><i style="left:15.38%"></i><i class="M" style="left:19.23%"></i><i style="left:23.08%"></i><i class="M" style="left:26.92%"></i><i style="left:30.77%"></i><i class="M" style="left:34.62%"></i><i style="left:38.46%"></i><i class="M" style="left:42.31%"></i><i style="left:46.15%"></i><i class="M" style="left:50.00%"></i><i style="left:53.85%"></i><i class="M" style="left:57.69%"></i><i style="left:61.54%"></i><i class="M" style="left:65.38%"></i><i style="left:69.23%"></i><i class="M" style="left:73.08%"></i><i style="left:76.92%"></i><i class="M" style="left:80.77%"></i><i style="left:84.62%"></i><i class="M" style="left:88.46%"></i><i style="left:92.31%"></i><i class="M" style="left:96.15%"></i><i style="left:100.00%"></i></div><a class="st" style="left:28.38%" href="m1.html" aria-current="page" title="M1 819 kHz"><b>M1</b><span>Tuner &amp; detector</span></a><a class="st" style="left:42.31%" href="m2.html" title="M2 1000 kHz"><b>M2</b><span>RF amplifier</span></a><a class="st soon" style="left:57.69%" href="m3.html" title="M3 1200 kHz"><b>M3</b></a><a class="st soon" style="left:69.23%" href="m4.html" title="M4 1350 kHz"><b>M4</b></a><a class="st soon" style="left:80.77%" href="m5.html" title="M5 1500 kHz"><b>M5</b></a><a class="st soon" style="left:92.31%" href="m6.html" title="M6 1650 kHz"><b>M6</b></a><div class="needle" style="left:28.38%" data-pos="28.38%" aria-hidden="true"></div></div></nav></div>
+<header class="herobar"><div class="wrap"><section class="hero">
+<h1>Milestone 1: the tuner and the detector</h1>
+<p class="lead">A 75-turn coil and a tuning capacitor pick one frequency out of the air. A diode and an RC network follow its peaks. This is how we built, predicted and tested them.</p>
+<ul class="team"><li><b>Filopatir Emad</b></li><li><b>Seif Mahmoud</b></li><li><b>Mohamed Hamdy</b></li><li>ELEG103 · SBME, Cairo University · Fall 2026</li></ul>
+
+</section></div></header>
+<main class="wrap">
+
+<h2>1. What M1 does</h2>
+<p>M1 has two halves. The <b>tank</b> (coil L plus tuning capacitor C) resonates at f₀ = 1/(2π√(LC)), so a signal at f₀ builds the largest voltage at TP1. The <b>detector</b> (1N60P diode, 15 kΩ, 3.3 nF) is a peak rectifier: TP3 follows the peaks of TP1, giving a DC level for a steady sine and the sound for an AM signal.</p>
+
+<h2>2. Calculations</h2>
+<p>Coil: 75 turns, close-wound on 50 mm PVC pipe, about 25 mm long. Wheeler’s formula uses d = 50 mm, l = 25 mm, n = 75.</p>
+<div class="calc">
+<p>L = d²n² / (457d + 1016l) = (2500 × 5625) / (22 850 + 25 400) = 14 062 500 / 48 250 = <b>291.4 µH</b></p>
+<p>C for 819 kHz = 1 / ((2π × 819 kHz)² × L) = <b>129.6 pF</b></p>
+<p>f at 280 pF = 1 / (2π√(291.4 µH × 280 pF)) = <b>557 kHz</b></p>
+<p>f at 20 pF = 1 / (2π√(291.4 µH × 20 pF)) = <b>2.085 MHz</b></p>
+<p>RC = 15 kΩ × 3.3 nF = <b>49.5 µs</b> (about 50 µs)</p></div>
+<div class="tw"><table><caption>Table 4 · M1 calculations <span class="tag">calculated</span></caption>
+<thead><tr><th></th><th>L (µH)</th><th>C for 819 kHz (pF)</th><th>f at 280 pF (kHz)</th><th>f at 20 pF (MHz)</th><th>RC (µs)</th></tr></thead>
+<tbody><tr><td class="n">Calculated</td><td>291.4</td><td>129.6</td><td>557</td><td>2.085</td><td>49.5</td></tr></tbody></table></div>
+
+<h2>3. Build</h2>
+<p>We wound 75 turns of 0.3 mm enamelled wire side by side on the 50 mm PVC pipe, scraped 1 cm of enamel off each end, and fixed the tuning capacitor to the pipe. The detector is on the breadboard: the 1N60P goes from TP1 to TP3 with its band towards TP3, and the 15 kΩ and 3.3 nF sit in parallel from TP3 to ground. A 5-turn test loop, a few centimetres away on the same axis, injects the signal.</p><figure style="max-width:460px;margin:14px 0"><img src="images/m1-bench.jpg" alt="Bench setup: the coil on the PVC pipe, the breadboard detector and the trainer board's function generator"><figcaption>The bench: the coil wound on the PVC pipe, the detector on the breadboard, and the trainer board’s function generator.</figcaption></figure>
+
+<h2>4. Signal source: ESP32 first, lab generator for the readings</h2>
+<p>Lab equipment was not always available and some instruments were broken, so at first we built a stand-in source from an ESP32. Its LEDC PWM peripheral drives GPIO 18 with a 50 % square wave from 100 to 5000 kHz. The sketch picks the highest duty resolution that still fits the 80 MHz timer clock (6 bits at 819 kHz), and serial commands set the frequency, step, AM depth and audio tone, or run a frequency sweep that logs TP3 through the ADC. The square wave contains harmonics, but the tank only responds strongly near its own resonance, so it acts as the filter.</p><p>Once a function generator was free, we switched to it, and <b>all the readings in this guide were taken with the lab’s function generator</b>.</p>
+<pre>819.5      set carrier to 819.5 kHz
+m0.7       70 % AM    a1000   1 kHz tone
+w700,900,2 sweep 700 to 900 kHz in 2 kHz steps, print TP3 in mV</pre>
+
+<h2>5. Measurements</h2>
+<h3>Tank at TP1</h3>
+<div class="tw"><table><caption>Table 5 · The tank, driven by the test loop</caption>
+<thead><tr><th></th><th>Band low end (kHz)</th><th>Band high end (MHz)</th><th>f₀ at half travel (kHz)</th><th>f_low (kHz)</th><th>f_high (kHz)</th><th>Q</th></tr></thead>
+<tbody><tr><td class="n">Measured</td><td>731</td><td>2.012</td><td>823.4</td><td>700.8</td><td>912.8</td><td>3.883</td></tr></tbody></table></div>
+<h3>Detector</h3>
+<div class="tw"><table><caption>Table 6 · TP1 peak and TP3 DC from the scope <span class="tag m">measured</span></caption>
+<thead><tr><th>Source setting (V)</th><th>TP1 peak (mV)</th><th>TP3 DC (mV)</th></tr></thead>
+<tbody><tr><td>1.055</td><td>640.9</td><td>394</td></tr><tr><td>0.5042</td><td>217.3</td><td>47.24</td></tr><tr><td>0.3892</td><td>124.4</td><td>7.654</td></tr></tbody></table></div>
+<p>Source setting is the function generator’s amplitude in volts. TP1 peak is read on CH1 and TP3 DC on CH2 at the resonance frequency, about 849 kHz in captures A and B. TP3 is 6 % of TP1’s peak at 124 mV, 22 % at 217 mV and 61 % at 641 mV: the ratio climbs with amplitude, the diode’s dead zone at work.</p>
+<div class="grid">
+<figure><img src="images/m1-scope-a.jpg" alt="Scope capture A"><figcaption>A (source 0.5042 V): CH1 200 mV/div, CH2 50 mV/div, 100 ns/div. TP1 Vpp 429.7 mV at 848.9 kHz; CH2 max 47.24 mV.</figcaption></figure>
+<figure><img src="images/m1-scope-b.jpg" alt="Scope capture B"><figcaption>B (source 0.3892 V): CH1 100 mV/div, CH2 5 mV/div. TP1 Vpp 246.1 mV at 850.3 kHz; CH2 max 7.849 mV.</figcaption></figure>
+<figure><img src="images/m1-scope-c.jpg" alt="Scope capture C"><figcaption>C (band low end, capacitor at maximum): CH1 100 mV/div. TP1 Vpp 453.1 mV at 736.4 kHz (frequency counter 738.454 kHz); CH2 is off the screen.</figcaption></figure>
+</div>
+<h2>6. Challenges</h2>
+<ul class="c">
+<li><b>Equipment availability.</b> Lab instruments were not free on demand and some were broken. That is why we built the ESP32 source to keep working, then moved to the function generator for the measurements.</li>
+<li><b>A stand-in source has limits.</b> The ESP32 gives a square wave with a fixed 0 to 3.3 V swing, so the tank has to do the filtering and the amplitude cannot be stepped like a generator’s. This was another reason to take the final readings with the function generator.</li>
+<li><b>Probe loading.</b> A ×1 probe adds about 100 pF and detunes the tank, so every TP1 reading uses a compensated ×10 probe.</li>
+<li><b>Winding the coil.</b> The 75 turns had to lie side by side with no gaps or crossings, and 1 cm of enamel had to be scraped from each end until the copper shone, because a poor contact adds resistance and lowers the tank’s Q.</li>
+<li><b>Correcting readings.</b> Some readings were corrected in our lab notebook after we measured them again to confirm them.</li>
+<li><b>Loop distance.</b> The distance between the test loop and the coil, and their alignment on the same axis, change TP1’s amplitude, so both had to be kept fixed while taking readings.</li>
+</ul>
+
+<h2>7. Result</h2>
+<p>M1 works as a tuned tank followed by a peak detector: a signal at TP1 becomes a DC level at TP3 (Table 6), and the detector’s output grows faster than the signal while the diode is still in its dead zone.</p><div class="pager"><a href="index.html">← Home</a><a href="m2.html">M2 · 1000 kHz →</a></div></main>
+<footer><div class="wrap">Team 10 · Filopatir Emad, Seif Mahmoud, Mohamed Hamdy · ELEG103 Analog and Digital Electronics · SBME, Cairo University · Fall 2026</div></footer>
+<script src="site.js" defer></script>
+</body></html>
