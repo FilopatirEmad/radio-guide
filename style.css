@@ -119,6 +119,5 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:24px 0 34px;colo
 .bonus{margin-left:auto;margin-right:10px;white-space:nowrap;color:#ffd58a;font-weight:600;font-size:13px;text-decoration:none;border:1px solid var(--needle);border-radius:99px;padding:3px 12px}
 .bonus:hover,.bonus[aria-current="page"]{background:#3a1c12}
 .bonus:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
-.catch{margin:28px 0 0;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--needle);border-radius:8px}
 .shot{margin:14px 0}.shot img{display:block;max-width:100%;border-radius:8px}
 @media (max-width:420px){.bonus{font-size:12px;padding:3px 8px}.brand{font-size:16px}}
