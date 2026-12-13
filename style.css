@@ -109,3 +109,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:24px 0 34px;colo
 
 .theme{white-space:nowrap}
 @media (max-width:520px){.brand span{display:none}.theme{font-size:12px;padding:3px 10px}}
+
+.wrapcells td,.wrapcells th{white-space:normal}
+.wrapcells td:first-child{white-space:nowrap}
+.video{margin:14px 0;background:#000;border-radius:8px;overflow:hidden;border:1px solid #000}
+.video video{display:block;width:100%;max-height:78vh;background:#000}
+.video figcaption{background:var(--panel);color:var(--mute)}
