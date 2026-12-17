@@ -129,3 +129,62 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:24px 0 34px;colo
 .words{margin:18px 0;padding:22px 26px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--brass);border-radius:2px 10px 10px 2px;font-size:18px}
 .words p{max-width:62ch;margin:0 0 12px}
 .words cite{display:block;margin-top:14px;font-style:normal;font-weight:600;color:var(--mute);font-size:15px}
+
+/* success hero */
+.win{position:relative;overflow:hidden;color:#f6e8cf;background:radial-gradient(90% 120% at 85% 0%,#3a2710 0%,#16100a 55%,#0a0705 100%);border-bottom:4px solid #050403}
+.win::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(245,189,95,.05) 0 2px,transparent 2px 46px);pointer-events:none}
+#confetti{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.win-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding-top:46px;padding-bottom:50px}
+.win h1{max-width:none;font-size:clamp(40px,7.2vw,76px);margin:6px 0 16px;line-height:1.02}
+.shine{background:linear-gradient(100deg,#f6e8cf 20%,#ffc86b 38%,#fff3d1 50%,#ffc86b 62%,#f6e8cf 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.win .lead{color:#d8c4a0;max-width:50ch}.win .lead b{color:#ffd58a}
+.win .team{color:#b99b70}.win .team b{color:#f6e8cf}
+.kicker{margin:14px 0 0;font:700 13px "IBM Plex Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7bd88f}
+.badge{position:relative;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8f0b8,#2fa755);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(123,216,143,.25),0 0 40px rgba(123,216,143,.55)}
+.badge span{font:800 44px/1 "Bricolage Grotesque",sans-serif;color:#06240f}
+.badge i{position:absolute;inset:0;border-radius:50%;border:2px solid #7bd88f;opacity:0}
+.leds{display:flex;align-items:center;gap:12px;margin:2px 0 22px;flex-wrap:wrap}
+.leds .l{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #000,0 0 14px 2px var(--c);display:block}
+.leds .r{--c:#ff4a3d}.leds .g{--c:#7bd88f}.leds .y{--c:#ffd24a}.leds .b{--c:#4fa8ff}
+.leds em{font:600 13px "IBM Plex Sans",sans-serif;font-style:normal;color:#b99b70;margin-left:6px;letter-spacing:.04em}
+.win-pic{position:relative;margin:0;background:#000;border:1px solid #000;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px rgba(245,189,95,.5),0 24px 60px rgba(0,0,0,.6),0 0 80px rgba(245,189,95,.18)}
+.win-pic img{display:block;width:100%;height:auto;border:0}
+.onair{position:absolute;left:14px;top:14px;background:rgba(10,7,5,.8);color:#ff6a4d;font:800 13px "IBM Plex Sans",sans-serif;letter-spacing:.14em;padding:5px 12px;border-radius:99px;border:1px solid #5b2a20}
+.stats.big{margin-top:-26px;position:relative;z-index:3}
+.stats.big div{box-shadow:0 10px 26px rgba(0,0,0,.14)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.pcard{border-radius:10px;transition:transform .25s,box-shadow .25s}
+.pcard img{cursor:zoom-in;aspect-ratio:4/3;object-fit:cover}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.vcard{border-radius:10px;background:#000}
+.vcard video{display:block;width:100%;max-height:70vh;background:#000}
+.path{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;counter-reset:p}
+.path a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-bottom:3px solid var(--brass);border-radius:8px;padding:12px 14px}
+.path a:hover{background:var(--tint)}
+.path b{display:block;font:800 24px "Bricolage Grotesque",sans-serif;color:var(--brass)}
+.path span{color:var(--mute);font-size:14px}
+#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+#lb::backdrop{background:rgba(0,0,0,.88)}
+#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:8px;cursor:zoom-out}
+#lb button{position:absolute;top:-6px;right:-6px;width:38px;height:38px;border-radius:50%;border:0;background:#f5bd5f;color:#1a1208;font:700 18px sans-serif;cursor:pointer}
+@media (max-width:860px){.win-in{grid-template-columns:1fr;padding-top:34px}}
+@media (prefers-reduced-motion:no-preference){
+.badge{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.badge i{animation:ping 2.4s ease-out infinite}.badge i:nth-child(2){animation-delay:.8s}.badge i:nth-child(3){animation-delay:1.6s}
+.shine{animation:shine 5s linear infinite}
+.leds .l{animation:led .5s ease-out both}
+.leds .r{animation-delay:.6s}.leds .g{animation-delay:1s}.leds .y{animation-delay:1.4s}.leds .b{animation-delay:1.8s}
+.leds em{animation:fade .6s 2.3s both}
+.onair{animation:blink 1.6s steps(2,jump-none) infinite}
+.win-pic{animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes led{from{opacity:.1;transform:scale(.6);filter:saturate(0)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+}
+.badge{margin:6px 0 22px 6px}
+.gal{grid-template-columns:repeat(2,1fr)}@media (max-width:640px){.gal{grid-template-columns:1fr}}
