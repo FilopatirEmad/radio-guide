@@ -1,6 +1,6 @@
 Team 10 Medium-Wave Radio Guide (static site)
 
-Files: index.html, m1.html ... m6.html, style.css, images/
+Files: index.html, m1-m4.html, first-signal.html, success.html, style.css, site.js, images/, videos/
 Keep every file name exactly as it is: the links between pages and the link you gave your doctor depend on the names.
 
 Publish on GitHub Pages (once):
